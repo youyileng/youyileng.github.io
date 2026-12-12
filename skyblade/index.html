@@ -7,12 +7,15 @@
     <meta name="author" content="BlueSkyStudio">
     <meta name="google-site-verification" content="w0i6kYODRf3JK-jUxWAIOKG-ZQNL3f3hKm8V3CuDLhM">
     <link rel="canonical" href="https://youyileng.github.io/tkzj.github.io/">
+    <link rel="icon" type="image/png" href="skyblade-site-mark.png">
     <meta property="og:title" content="SkyBlade: Arcade Plane Shooter">
     <meta property="og:description" content="Lock onto enemies, dodge bullet waves, and take on giant bosses in SkyBlade, a vertical arcade shooter for Android.">
     <meta property="og:url" content="https://youyileng.github.io/tkzj.github.io/">
     <meta property="og:type" content="website">
-    <meta property="og:image" content="https://youyileng.github.io/tkzj.github.io/splash.png">
-    <meta property="og:image:alt" content="SkyBlade illustrated aircraft combat over a desert">
+    <meta property="og:image" content="https://youyileng.github.io/tkzj.github.io/skyblade-cover.jpg">
+    <meta property="og:image:width" content="1024">
+    <meta property="og:image:height" content="500">
+    <meta property="og:image:alt" content="SkyBlade's red fighter above a dark coastline">
     <title>SkyBlade: Arcade Plane Shooter for Android</title>
     <style>
         * {
@@ -23,12 +26,11 @@
         }
 
         :root {
-            --ink: #08090a;
-            --night: #10100e;
-            --steel: #1a1d1a;
-            --line: rgba(247, 239, 218, 0.16);
-            --paper: #f8f0df;
-            --muted: #c9c0ad;
+            --ink: #081523;
+            --night: #0e2438;
+            --line: rgba(185, 220, 246, 0.2);
+            --paper: #f3f7fc;
+            --muted: #c3d0de;
             --ember: #ff4d2f;
             --gold: #ffc857;
             --sky: #63d7ff;
@@ -79,7 +81,7 @@
             top: 0;
             z-index: 10;
             border-bottom: 1px solid var(--line);
-            background: rgba(8, 9, 10, 0.86);
+            background: rgba(8, 21, 35, 0.92);
             backdrop-filter: blur(14px);
         }
 
@@ -106,13 +108,9 @@
         .brand-mark {
             width: 34px;
             height: 34px;
+            flex-shrink: 0;
             border-radius: 8px;
-            display: grid;
-            place-items: center;
-            color: var(--ink);
-            background: var(--gold);
-            font-weight: 900;
-            box-shadow: 0 10px 28px rgba(255, 200, 87, 0.18);
+            border: 1px solid var(--line);
         }
 
         .nav-links {
@@ -150,30 +148,12 @@
 
         .hero-art {
             position: absolute;
-            inset: 0;
-            display: grid;
-            grid-template-columns: 0.72fr 0.9fr 0.72fr;
-            gap: clamp(10px, 2vw, 22px);
-            align-items: center;
-            justify-content: center;
-            padding: 76px max(24px, 6vw) 38px;
-            opacity: 0.72;
-            transform: translateX(18vw);
-            z-index: -2;
-        }
-
-        .hero-art img {
-            width: min(28vw, 280px);
-            aspect-ratio: 941 / 1672;
+            inset: 0 0 0 auto;
+            width: 79%;
+            height: 100%;
             object-fit: cover;
-            border-radius: 8px;
-            border: 1px solid rgba(248, 240, 223, 0.24);
-            box-shadow: 0 26px 80px var(--shadow);
-        }
-
-        .hero-art img:nth-child(2) {
-            width: min(32vw, 330px);
-            transform: translateY(-2vh);
+            object-position: 58% center;
+            z-index: -2;
         }
 
         .hero::before {
@@ -181,8 +161,7 @@
             position: absolute;
             inset: 0;
             z-index: -1;
-            background:
-                linear-gradient(90deg, rgba(8, 9, 10, 0.98) 0%, rgba(8, 9, 10, 0.9) 36%, rgba(8, 9, 10, 0.48) 66%, rgba(8, 9, 10, 0.7) 100%);
+            background: linear-gradient(90deg, #081523 18%, rgba(8, 21, 35, 0.98) 25%, rgba(8, 21, 35, 0.76) 42%, rgba(8, 21, 35, 0) 68%);
         }
 
         .hero::after {
@@ -191,7 +170,7 @@
             inset: auto 0 0;
             height: 34%;
             z-index: -1;
-            background: linear-gradient(0deg, var(--ink) 0%, rgba(8, 9, 10, 0) 100%);
+            background: linear-gradient(0deg, var(--ink), transparent);
         }
 
         .hero-content {
@@ -205,7 +184,7 @@
         }
 
         .hero-copy {
-            width: min(650px, 100%);
+            width: min(550px, 100%);
         }
 
         .eyebrow {
@@ -226,7 +205,7 @@
 
         .hero-copy .intro {
             margin-top: 24px;
-            max-width: 620px;
+            max-width: 450px;
             color: var(--muted);
             font-size: clamp(1.02rem, 2.2vw, 1.25rem);
         }
@@ -282,7 +261,7 @@
         }
 
         .section.alt {
-            background: #11110f;
+            background: #0b1d2e;
             border-top: 1px solid var(--line);
             border-bottom: 1px solid var(--line);
         }
@@ -317,6 +296,11 @@
             gap: clamp(14px, 2.2vw, 28px);
         }
 
+        .screenshots:focus-visible {
+            outline: 2px solid var(--sky);
+            outline-offset: 4px;
+        }
+
         .shot {
             border-radius: 8px;
             overflow: hidden;
@@ -327,8 +311,12 @@
 
         .shot img {
             width: 100%;
-            aspect-ratio: 941 / 1672;
-            object-fit: cover;
+            aspect-ratio: 9 / 16;
+        }
+
+        .shot figcaption {
+            padding: 10px 14px;
+            font-weight: 700;
         }
 
         .feature-grid {
@@ -450,12 +438,6 @@
         }
 
         @media (max-width: 900px) {
-            .hero-art {
-                transform: translateX(25vw);
-                opacity: 0.5;
-            }
-
-            .screenshots,
             .feature-grid,
             .policy-panel,
             .footer-grid {
@@ -482,36 +464,31 @@
             }
 
             .nav-links a {
-                padding: 8px 9px;
+                padding: 8px 7px;
                 font-size: 0.88rem;
+            }
+
+            .nav-links a[href="#features"] {
+                display: none;
             }
 
             .hero,
             .hero-content {
-                min-height: 76svh;
+                min-height: auto;
             }
 
             .hero-content {
-                padding: 44px 0 38px;
+                padding: clamp(128px, 36vw, 204px) 0 36px;
             }
 
             .hero-art {
-                grid-template-columns: 1fr;
-                transform: translateX(30vw);
-                padding-top: 78px;
-            }
-
-            .hero-art img {
-                display: none;
-            }
-
-            .hero-art img:nth-child(2) {
-                display: block;
-                width: min(78vw, 320px);
+                inset: 0 0 auto;
+                width: 100%;
+                height: clamp(215px, 57vw, 310px);
             }
 
             .hero::before {
-                background: rgba(8, 9, 10, 0.78);
+                background: linear-gradient(180deg, transparent 10%, rgba(8, 21, 35, 0.94) clamp(183px, 51vw, 278px), var(--ink) clamp(215px, 57vw, 310px));
             }
 
             .hero-actions {
@@ -525,6 +502,20 @@
             h1 {
                 font-size: clamp(2.7rem, 14.6vw, 3.65rem);
             }
+
+            .screenshots {
+                grid-template-columns: none;
+                grid-auto-flow: column;
+                grid-auto-columns: min(76%, 320px);
+                overflow-x: auto;
+                padding-bottom: 8px;
+                scroll-snap-type: x mandatory;
+            }
+
+            .shot {
+                scroll-snap-align: start;
+                box-shadow: none;
+            }
         }
     </style>
 </head>
@@ -534,24 +525,20 @@
     <header class="site-header">
         <div class="nav-wrap">
             <a class="brand" href="#top" aria-label="SkyBlade home">
-                <span class="brand-mark">SB</span>
+                <img class="brand-mark" src="skyblade-site-mark.png" width="34" height="34" alt="">
                 <span>SkyBlade</span>
             </a>
             <nav class="nav-links" aria-label="Primary navigation">
-                <a href="#screenshots">Artwork</a>
+                <a href="#screenshots">Gameplay</a>
                 <a href="#features">Features</a>
-                <a href="privacy.html/">Privacy Policy</a>
+                <a href="privacy.html/" aria-label="Privacy Policy">Privacy</a>
             </nav>
         </div>
     </header>
 
     <main id="main">
         <section class="hero" id="top" aria-label="SkyBlade hero">
-            <div class="hero-art" aria-hidden="true">
-                <img src="splash1.webp" width="941" height="1672" alt="" loading="lazy" decoding="async">
-                <img src="splash.webp" width="941" height="1672" alt="" fetchpriority="high" decoding="async">
-                <img src="splash2.webp" width="941" height="1672" alt="" loading="lazy" decoding="async">
-            </div>
+            <img class="hero-art" src="skyblade-cover.jpg" width="1024" height="500" alt="" fetchpriority="high">
             <div class="hero-content">
                 <div class="hero-copy">
                     <p class="eyebrow">Vertical arcade shooter for Android</p>
@@ -559,7 +546,7 @@
                     <p class="intro">Drag to pilot your fighter, lock onto enemies, and slip through waves of bullets. Power up as you fly and face giant bosses over land, sea, and desert.</p>
                     <div class="hero-actions">
                         <a class="button primary" href="https://play.google.com/store/apps/details?id=com.blueskystudio.skyblade&amp;referrer=utm_source%3Dskyblade_profile_site%26utm_medium%3Downed_web%26utm_campaign%3Dstore_refresh">Get it on Google Play</a>
-                        <a class="button secondary" href="#features">Explore the game</a>
+                        <a class="button secondary" href="#screenshots">See gameplay</a>
                     </div>
                     <p class="availability">Free to install &middot; Contains ads and in-app purchases</p>
                 </div>
@@ -569,17 +556,20 @@
         <section class="section" id="screenshots">
             <div class="wrap">
                 <div class="section-head">
-                    <h2>SkyBlade Artwork</h2>
+                    <h2>Gameplay Screenshots</h2>
                 </div>
-                <div class="screenshots" aria-label="SkyBlade promotional illustrations">
+                <div class="screenshots" role="group" aria-label="SkyBlade game captures" tabindex="0">
                     <figure class="shot">
-                        <img src="splash.webp" width="941" height="1672" alt="Illustration of a fighter flying over desert vehicles" loading="lazy" decoding="async">
+                        <img src="skyblade-capture-boss.webp" width="720" height="1280" alt="The red fighter flying beneath a large blue boss and its health bar" loading="lazy" decoding="async">
+                        <figcaption>Boss Fight</figcaption>
                     </figure>
                     <figure class="shot">
-                        <img src="splash1.webp" width="941" height="1672" alt="Illustration of fighter aircraft facing a fleet at sea" loading="lazy" decoding="async">
+                        <img src="skyblade-capture-combat.webp" width="720" height="1280" alt="The player fighter approaches tanks and enemy fire above a green battlefield" loading="lazy" decoding="async">
+                        <figcaption>Air and Ground Combat</figcaption>
                     </figure>
                     <figure class="shot">
-                        <img src="splash2.webp" width="941" height="1672" alt="Illustration of a fighter flying into an enemy formation" loading="lazy" decoding="async">
+                        <img src="skyblade-capture-briefing.webp" width="720" height="1280" alt="The first mission's lock-on tutorial shows where to line up enemy targets" loading="lazy" decoding="async">
+                        <figcaption>Lock-on Controls</figcaption>
                     </figure>
                 </div>
             </div>
@@ -644,7 +634,7 @@
             </div>
             <nav class="footer-links" aria-label="Footer navigation">
                 <a href="https://play.google.com/store/apps/details?id=com.blueskystudio.skyblade&amp;referrer=utm_source%3Dskyblade_profile_site%26utm_medium%3Downed_web%26utm_campaign%3Dstore_refresh">Google Play</a>
-                <a href="#screenshots">Artwork</a>
+                <a href="#screenshots">Gameplay</a>
                 <a href="privacy.html/">Privacy Policy</a>
                 <a href="mailto:lengyy6@gmail.com">Support</a>
             </nav>
