@@ -455,8 +455,8 @@
         <div class="hero-inner">
             <p class="eyebrow">Privacy Policy</p>
             <h1>SkyBlade Privacy Policy</h1>
-            <p class="summary">This policy explains how BlueSkyStudio handles data for SkyBlade, including app analytics, optional Google Play Games features, optional Google Play Billing purchases, support requests, security, retention, and deletion.</p>
-            <p class="updated">Last updated: June 14, 2026</p>
+            <p class="summary">This policy explains how BlueSkyStudio handles data for SkyBlade, including Firebase analytics and crash reporting, AdMob advertising and consent choices, optional Google Play Billing purchases, support requests, security, retention, and deletion.</p>
+            <p class="updated">Last updated: December 12, 2026</p>
         </div>
     </div>
 
@@ -480,7 +480,7 @@
                 <section id="scope">
                     <h2>1. Scope and Developer Information</h2>
                     <p>This Privacy Policy applies to the mobile game <strong>SkyBlade</strong>, package name <strong>com.blueskystudio.skyblade</strong>, published by <strong>BlueSkyStudio</strong>.</p>
-                    <p>SkyBlade is an arcade shooter. The game does not require a BlueSkyStudio account to play. Some platform features may be available through Google services, such as Google Play Games Services for achievements or leaderboards and Google Play Billing for purchases.</p>
+                    <p>SkyBlade is an arcade shooter. The game does not require a BlueSkyStudio account to play. The published Android version uses Google Firebase Analytics and Crashlytics, Google AdMob, Google's User Messaging Platform, and Google Play Billing.</p>
                     <div class="contact-card">
                         <p><strong>Developer:</strong> BlueSkyStudio</p>
                         <p><strong>Privacy contact:</strong> <a href="mailto:lengyy6@gmail.com">lengyy6@gmail.com</a></p>
@@ -494,15 +494,16 @@
                     <ul>
                         <li><strong>No sale of personal information:</strong> BlueSkyStudio does not sell personal or sensitive user data.</li>
                         <li><strong>No sensitive device permissions:</strong> SkyBlade does not request access to precise location, camera, microphone, contacts, SMS, call logs, calendar, or files outside normal app storage.</li>
-                        <li><strong>No BlueSkyStudio account:</strong> The game does not create a separate developer account. If Google Play Games is enabled and you sign in, that sign-in is handled by Google.</li>
+                        <li><strong>No BlueSkyStudio account:</strong> The game does not create a separate developer account or require sign-in.</li>
+                        <li><strong>Advertising choices:</strong> Where required, Google's User Messaging Platform asks for consent before ads are requested and provides privacy choices from the in-game Settings screen.</li>
                         <li><strong>Privacy policy availability:</strong> This page is publicly accessible as HTML and is intended for the Google Play privacy policy URL.</li>
                     </ul>
                     <div class="pill-row" aria-label="Data categories">
                         <span class="pill">App activity</span>
                         <span class="pill">App info and performance</span>
                         <span class="pill">Device or other identifiers</span>
+                        <span class="pill">Approximate location</span>
                         <span class="pill">Optional purchases</span>
-                        <span class="pill">Optional Play Games profile data</span>
                     </div>
                 </section>
 
@@ -532,10 +533,16 @@
                                 <td data-label="Shared With">Google Firebase / Google Analytics for Firebase, when analytics is enabled in the published build.</td>
                             </tr>
                             <tr>
-                                <td data-label="Category">Google Play Games Services data</td>
-                                <td data-label="Examples">Google Play Games player ID, display name, avatar, achievement progress, leaderboard scores, and sign-in status.</td>
-                                <td data-label="Purpose">Enable optional sign-in, achievements, and leaderboards.</td>
-                                <td data-label="Shared With">Google Play Games Services. This data is processed under Google's terms and privacy policies.</td>
+                                <td data-label="Category">Crash and app freeze reports</td>
+                                <td data-label="Examples">Crash and app-freeze logs, stack traces, relevant application state and device details, and a Crashlytics installation identifier.</td>
+                                <td data-label="Purpose">Identify crashes and freezes, measure how many installations are affected, and fix stability issues.</td>
+                                <td data-label="Shared With">Google Firebase Crashlytics.</td>
+                            </tr>
+                            <tr>
+                                <td data-label="Category">Advertising and consent data</td>
+                                <td data-label="Examples">Ad interactions, device or advertising identifiers, IP address (which may be used to infer approximate location), diagnostic information, and consent or privacy-choice status. The exact data depends on your device, region, and choices.</td>
+                                <td data-label="Purpose">Display, measure, limit, secure, and personalize ads where permitted; prevent fraud; and honor applicable privacy choices.</td>
+                                <td data-label="Shared With">Google AdMob and Google's User Messaging Platform.</td>
                             </tr>
                             <tr>
                                 <td data-label="Category">Google Play Billing data</td>
@@ -559,8 +566,8 @@
                     <ul>
                         <li>Provide and maintain SkyBlade's core gameplay and settings.</li>
                         <li>Save progress locally and restore optional purchase entitlements.</li>
-                        <li>Operate optional Google Play Games achievements and leaderboards.</li>
                         <li>Analyze game performance, stability, and gameplay usage when analytics is enabled.</li>
+                        <li>Display and measure ads, prevent advertising fraud, and honor consent and privacy choices.</li>
                         <li>Detect, prevent, and investigate fraud, abuse, technical errors, and security issues.</li>
                         <li>Respond to support, privacy, and data deletion requests.</li>
                         <li>Comply with legal, regulatory, tax, accounting, and Google Play policy obligations.</li>
@@ -572,7 +579,8 @@
                     <p>BlueSkyStudio does not sell personal or sensitive user data. We may share or make data available only as described in this policy:</p>
                     <ul>
                         <li><strong>Google Firebase / Google Analytics for Firebase:</strong> analytics and diagnostics data used to understand app performance and improve the game.</li>
-                        <li><strong>Google Play Games Services:</strong> optional sign-in, achievements, leaderboard, and profile-related features.</li>
+                        <li><strong>Google Firebase Crashlytics:</strong> crash and app-freeze reporting used to improve game stability.</li>
+                        <li><strong>Google AdMob and User Messaging Platform:</strong> advertising delivery, measurement, fraud prevention, consent collection, and privacy-choice management.</li>
                         <li><strong>Google Play Billing:</strong> optional purchase processing, entitlement management, refunds, and fraud prevention.</li>
                         <li><strong>Legal and safety reasons:</strong> when required by law, valid legal process, security investigation, or to protect rights, users, and the public.</li>
                         <li><strong>Business transfer:</strong> if SkyBlade or BlueSkyStudio assets are transferred, data may be transferred with appropriate notice where required.</li>
@@ -592,11 +600,13 @@
                     <ul>
                         <li><strong>Local gameplay data:</strong> stored on your device until you delete it, clear app data, or uninstall SkyBlade.</li>
                         <li><strong>Analytics data:</strong> retained according to the Firebase / Google Analytics retention settings used for the project.</li>
+                        <li><strong>Crash and app freeze reports:</strong> retained according to the Firebase Crashlytics retention policy.</li>
+                        <li><strong>Advertising and consent data:</strong> retained according to Google AdMob and User Messaging Platform settings and applicable legal requirements.</li>
                         <li><strong>Purchase records:</strong> retained as needed to verify entitlements, process refunds, prevent fraud, and meet legal or accounting obligations.</li>
                         <li><strong>Support messages:</strong> retained for the time needed to respond and maintain a record of the request.</li>
                     </ul>
                     <p>SkyBlade does not currently create a separate BlueSkyStudio user account. To request deletion of data that BlueSkyStudio can reasonably access, contact <a href="mailto:lengyy6@gmail.com">lengyy6@gmail.com</a> with the subject line "SkyBlade Data Deletion Request". We may need information from you to verify and process the request.</p>
-                    <p>For Google Play Games profile data, Google account data, Google Play purchase history, or data controlled directly by Google, use the privacy controls provided by Google for your account and Google Play services.</p>
+                    <p>For Google advertising data, Google account data, Google Play purchase history, or data controlled directly by Google, use the privacy controls provided by Google for your account, ads, and Google Play services.</p>
                 </section>
 
                 <section id="rights">
@@ -606,7 +616,7 @@
                     <ul>
                         <li>You can clear local game data through your device's app settings.</li>
                         <li>You can uninstall SkyBlade to remove the game and local data from your device.</li>
-                        <li>You can manage Google Play Games and Google account privacy settings through Google's account tools.</li>
+                        <li>You can reopen available advertising privacy choices from SkyBlade's Settings screen and manage Google ad settings through Google's account tools.</li>
                         <li>You can manage Google Play purchases and refunds through Google Play support channels.</li>
                     </ul>
                 </section>
@@ -619,7 +629,7 @@
 
                 <section id="transfers">
                     <h2>10. International Transfers</h2>
-                    <p>SkyBlade may be offered globally. Data processed by Google Firebase, Google Play Games, Google Play Billing, email, or support providers may be transferred to and processed in countries other than your country of residence. We rely on service-provider safeguards and applicable legal mechanisms where required.</p>
+                    <p>SkyBlade may be offered globally. Data processed by Google Firebase, Google AdMob, Google's User Messaging Platform, Google Play Billing, email, or support providers may be transferred to and processed in countries other than your country of residence. We rely on service-provider safeguards and applicable legal mechanisms where required.</p>
                 </section>
 
                 <section id="changes">
